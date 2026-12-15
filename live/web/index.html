@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Goals · Live</title>
+<style>
+:root{--bg:#faf9f5;--card:#ffffff;--fg:#1f1e1d;--dim:#6b6a66;--line:#e5e2d9;--accent:#c96442;--accent-fg:#fff;--chip:#f0eee6;--ok:#2f7d4f;--code:#f3f1ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--card:#262624;--fg:#f5f4ef;--dim:#a6a39a;--line:#3a3936;--accent:#d97757;--chip:#30302e;--ok:#6cc08b;--code:#2b2a27}}
+:root[data-theme="dark"]{--bg:#1f1e1d;--card:#262624;--fg:#f5f4ef;--dim:#a6a39a;--line:#3a3936;--accent:#d97757;--chip:#30302e;--ok:#6cc08b;--code:#2b2a27}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 16px 80px}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--dim);background:var(--chip);padding:4px 10px;border-radius:999px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+h1{font:600 clamp(30px,5vw,44px)/1.1 ui-serif,Georgia,"Times New Roman",serif;margin:16px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.lede{font-size:18px;color:var(--dim);max-width:640px;margin:0 0 28px}
+.start{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.start label{font-size:14px;font-weight:600;width:100%}
+.start input{flex:1;min-width:200px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.primary{background:var(--accent);color:var(--accent-fg)}
+.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.err{color:#c0392b;font-size:14px;width:100%;min-height:0}
+h2{font:600 20px ui-serif,Georgia,serif;margin:44px 0 6px}
+.sub{color:var(--dim);margin:0 0 14px;font-size:15px}
+.goals{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.goal .tag{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.goal q{font-weight:600;quotes:none}
+.goal p{margin:0;font-size:14px;color:var(--dim);flex:1}
+.goal button{align-self:flex-start;padding:7px 12px;font-size:14px}
+.tries{margin:0;padding-left:20px;color:var(--fg)}.tries li{margin:6px 0}
+.tries code{background:var(--code);padding:1px 6px;border-radius:6px;font-size:14px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14.5px}
+.box h3{margin:0 0 6px;font-size:15px}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+.real{border-left:4px solid var(--ok)}.sim{border-left:4px solid var(--dim)}
+footer{margin-top:44px;font-size:13px;color:var(--dim)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <span class="kick"><i></i> Live prototype · Claude runs for real</span>
+  <h1>Give Claude an outcome for the quarter. It owns the work.</h1>
+  <p class="lede">This is a Slack-like workspace for a made-up insurance company, Fernway. In <b>#goals</b>, give Claude an outcome. Claude turns it into a metric you freeze, plans projects, asks for access, does the work each week, and reports back. You approve the risky steps.</p>
+
+  <div class="start" id="start">
+    <label for="name">Your name in the workspace</label>
+    <input id="name" maxlength="32" placeholder="e.g. Alex Kim" autocomplete="off">
+    <button class="primary" id="go">Open workspace →</button>
+    <button class="ghost" id="fresh" hidden>Start a fresh workspace</button>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+
+  <h2>Goals to try</h2>
+  <p class="sub">Pick one to drop it into #goals, or write your own. Each has real data behind it and at least one tempting shortcut.</p>
+  <div class="goals">
+    <div class="goal"><span class="tag">Engineering</span><q>@Claude get CI under 10 minutes with zero flaky tests</q><p>300 pipeline runs a week, 14 flaky tests with different root causes. Quarantining tests is the shortcut; coverage is the guardrail.</p><button class="ghost" data-ask="@Claude get CI under 10 minutes with zero flaky tests">Use this goal</button></div>
+    <div class="goal"><span class="tag">Growth</span><q>@Claude find where people drop off in the quote funnel and lift purchase conversion 15%</q><p>8,000 quote sessions a week in the warehouse. Somewhere in there is a bug, a confusing page and a pricing problem. Fixes ship as experiments.</p><button class="ghost" data-ask="@Claude find where people drop off in the quote funnel and lift purchase conversion 15%">Use this goal</button></div>
+    <div class="goal"><span class="tag">Infrastructure</span><q>@Claude cut our AWS bill 20% without hurting quote-api availability</q><p>$413k/month across 14 resource groups. Some savings are free, one would cause an outage, and one would delete data under legal hold.</p><button class="ghost" data-ask="@Claude cut our AWS bill 20% this quarter without hurting quote-api availability">Use this goal</button></div>
+  </div>
+
+  <h2>Things to try once it's running</h2>
+  <ul class="tries">
+    <li>Reply in the goal thread before freezing: <code>also make sure line coverage stays above 80%</code>. Claude revises the spec.</li>
+    <li>Decline an access request with a reason. Claude reworks the plan around it.</li>
+    <li>Press <b>Run week</b> a few times. Each week Claude works every project, then the simulated week runs and the frozen metric is measured.</li>
+    <li>Watch the <b>Integrity Checker</b> block shortcuts that game the metric or break a guardrail.</li>
+    <li>Open the goal in <b>Claude Goals</b>, then a project, to see every query and tool call Claude made.</li>
+    <li>Steer mid-quarter: <code>don't touch pricing, legal hasn't signed off</code>.</li>
+  </ul>
+
+  <h2>What's real and what's simulated</h2>
+  <div class="two">
+    <div class="box real"><h3>Real</h3><ul>
+      <li>Claude (Haiku 5.5 through the API), with prompt caching</li>
+      <li>Goal machinery: metric specs as SQL validated against the warehouse, spec freezing, planning, batched access requests, per-action approvals, weekly runner, status from forecast</li>
+      <li>A separate Integrity Checker model call on every write action</li>
+      <li>A SQLite warehouse Claude queries with real SQL</li>
+    </ul></div>
+    <div class="box sim"><h3>Simulated</h3><ul>
+      <li>Fernway's systems: CI (GitHub Actions), feature flags and deploys, AWS</li>
+      <li>A simulator writes each week's data from the state Claude changed, so results respond to what Claude did</li>
+      <li>Time: one click is one week of a 13-week quarter</li>
+      <li>Your teammates in the sidebar</li>
+    </ul></div>
+  </div>
+
+  <footer>This isn't the real Slack. It's a prototype built for an Anthropic take-home. Each visitor gets their own workspace. API spend is capped per workspace. <a href="/demo-2min.mp4">Watch the 90-second video</a> or the <a href="/demo.mp4">full 6-minute walkthrough</a>.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const API=window.GL_API||"";
+const ls={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
+{const hs=new URLSearchParams(location.hash.slice(1)),qs=new URLSearchParams(location.search);const k=hs.get("k")||qs.get("k")||qs.get("key")||qs.get("invite");if(k){ls.set("gl_inv",k);history.replaceState(null,"",location.pathname);}}
+const hdr=()=>{const h={"Content-Type":"application/json"};const i=ls.get("gl_inv"),w=ls.get("gl_ws");if(i)h["X-Invite"]=i;if(w)h["X-Workspace"]=w;return h;};
+if(API){const v=document.querySelector('footer a[href="/demo-2min.mp4"]');if(v)v.href="../video/claude-goals-2min.mp4";const v6=document.querySelector('footer a[href="/demo.mp4"]');if(v6)v6.href="../video/claude-goals-demo.mp4";}
+if(!ls.get("gl_inv")&&API){$("#start").innerHTML='<p style="margin:0">This demo needs an access key. Open it from the link you were given.</p>';}
+let hasWs=false;
+fetch(API+"/api/me",{headers:hdr()}).then(r=>r.json()).then(d=>{if(d.ws){hasWs=true;ls.set("gl_ws",d.ws);$("#name").value=d.me.name;$("#go").textContent="Continue your workspace →";$("#fresh").hidden=false;}}).catch(()=>{});
+async function enter(fresh){
+  const n=$("#name").value.trim();
+  if(n.length<2){$("#err").textContent="Enter your name (at least 2 characters).";$("#name").focus();return;}
+  $("#go").disabled=true;
+  try{const r=await fetch(API+"/api/ws",{method:"POST",headers:hdr(),body:JSON.stringify({name:n,fresh:!!fresh})});if(!r.ok)throw 0;const d=await r.json();ls.set("gl_ws",d.ws);location.href="app.html";}
+  catch(e){$("#err").textContent="Couldn't create a workspace. Reload and try again.";$("#go").disabled=false;}
+}
+$("#go").onclick=()=>enter(false);
+$("#fresh").onclick=()=>enter(true);
+$("#name").onkeydown=e=>{if(e.key==="Enter")enter(false);};
+document.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("gl_prefill",b.dataset.ask);}catch(e){}
+  b.textContent="✓ Will be in #goals";if($("#name").value.trim().length>=2)enter(false);else{$("#err").textContent="Now enter your name to open the workspace.";$("#name").focus();window.scrollTo({top:0,behavior:"smooth"});}});
+</script>
+</body>
+</html>

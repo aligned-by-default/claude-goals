@@ -1,0 +1,62 @@
+/* ---- Claude Goals live ---- */
+.sbtn{cursor:pointer}.sbtn.no{color:var(--danger)}
+.sbtn:disabled{opacity:.5;cursor:default}
+.lv-card{max-width:620px}
+.lv-dim{color:var(--fg-3);font-size:12px}
+.lv-met{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.lv-met small,.lv-nums small{display:block;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.03em}
+.lv-met>div:first-child{flex:1;min-width:200px}
+.lv-met p{margin:2px 0 0;font-size:13px;color:var(--fg-2)}
+.lv-nums{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.lv-nums b{font-size:18px}
+.lv-t{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+.lv-t th{text-align:left;font-size:11px;font-weight:700;color:var(--fg-3);text-transform:uppercase;letter-spacing:.03em;padding:4px 6px;border-bottom:1px solid var(--line)}
+.lv-t td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.lv-t td small{display:block;color:var(--fg-3);font-size:12px;margin-top:2px}
+.lv-acc td:last-child{white-space:normal;width:1%}
+.lv-acc tr.declined td:first-child{opacity:.6}
+.lv-vals{margin:6px 0;padding-left:18px;font-size:13px;color:var(--fg-2)}
+.lv-sql summary{cursor:pointer;font-size:12px;color:var(--link);margin:4px 0}
+.lv-sql pre{font-size:11.5px;white-space:pre-wrap;background:var(--code-bg,var(--bg-2));padding:8px;border-radius:6px;margin:4px 0}
+.lv-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lv-foot.ok{color:var(--ok);font-weight:700;font-size:13px}
+.lv-foot .sbtn,.lv-bt .sbtn{padding:4px 10px;font-size:12.5px}
+.lv-bt{display:inline-flex;gap:6px;flex-wrap:wrap}
+.lv-acc .lv-bt{flex-direction:column;align-items:stretch}
+.lv-acc .lv-bt .sbtn{white-space:nowrap}
+.lv-card{overflow:hidden}
+.lv-fb{display:flex;gap:6px;margin-top:6px}
+.lv-fb input{flex:1;min-width:160px;font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.lv-risk{font-size:11px;font-weight:700;text-transform:uppercase;padding:1px 6px;border-radius:4px;background:var(--bg-2);color:var(--fg-2)}
+.lv-risk.high{background:color-mix(in srgb,var(--danger) 15%,transparent);color:var(--danger)}
+.lv-risk.med{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--fg)}
+.lv-state{font-size:12.5px;font-weight:700}.lv-state.approved{color:var(--ok)}.lv-state.declined,.lv-state.failed{color:var(--danger)}
+.lv-pj{margin:0 0 4px;padding-left:20px;font-size:13.5px}.lv-pj li{margin:3px 0}
+.lv-ap-h{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.lv-ap p{margin:4px 0;font-size:13px;color:var(--fg-2)}
+.lv-stat{display:flex;align-items:center;gap:12px;margin-top:6px}
+.lv-stat .spark{width:140px;height:34px}
+.lv-stat .sbtn{padding:4px 10px;font-size:12.5px}
+.lv-row{cursor:pointer}.lv-row:hover{background:var(--hover)}
+.lv-busy{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);margin:10px 0 0}
+.lv-busy .dots{display:inline-flex;gap:3px}
+.lv-bfoot{display:flex;gap:8px;flex-wrap:wrap}
+.lv-bfoot .q2-claude:disabled{opacity:.5;cursor:default}
+.lv-spend{font-size:11.5px;color:var(--fg-3);margin:10px 0 0}
+#goals .lv-busy{color:var(--cl-dim)}
+.lvp-badge{font:500 12px var(--cl-font);padding:3px 8px;border-radius:999px;background:var(--cl-hover);color:var(--cl-dim)}
+.lvp-head{margin:18px 0 8px}.lvp-head h2{font:600 22px var(--cl-font);margin:8px 0 4px;color:var(--cl-fg)}.lvp-head p{margin:4px 0;color:var(--cl-fg);font-size:14px}
+#goals .lvp-head .lv-dim{color:var(--cl-dim)}
+.lvp-text{margin:10px 0;font-size:14.5px;line-height:1.5;color:var(--cl-fg)}
+.lvp-note{margin:8px 0;font-size:13px;color:var(--cl-dim);border-left:3px solid var(--cl-line);padding-left:10px}
+.lvp-tool{border:1px solid var(--cl-line);border-radius:10px;margin:6px 0;background:var(--cl-card)}
+.lvp-tool summary{display:flex;gap:8px;align-items:center;padding:7px 10px;cursor:pointer;font-size:13px;list-style:none}
+.lvp-tool summary::-webkit-details-marker{display:none}
+.lvp-tool summary::before{content:"▸";color:var(--cl-dim);font-size:11px}
+.lvp-tool[open] summary::before{content:"▾"}
+.lvp-tn{font-family:var(--mono,ui-monospace,monospace);font-weight:600;color:var(--cl-fg)}
+.lvp-sum{color:var(--cl-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.lvp-tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--cl-hover);color:var(--cl-dim);white-space:nowrap}
+.lvp-tag.blocked,.lvp-tag.error{color:var(--cl-red,#c0392b)}.lvp-tag.approval{color:#a86b00}.lvp-tag.approved{color:var(--cl-green,#2f7d4f)}
+.lvp-in,.lvp-out{margin:0;padding:8px 12px;font-size:12px;white-space:pre-wrap;word-break:break-word;border-top:1px solid var(--cl-line);max-height:320px;overflow:auto;color:var(--cl-fg)}
+.lvp-out{background:var(--cl-bg,transparent)}

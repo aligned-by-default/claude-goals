@@ -1,0 +1,11 @@
+<section id="architecture">
+<p class="eyebrow">From prototype to MVP</p>
+<h2 style="margin-bottom:32px">Guardrails live outside the model</h2>
+<div class="arch">
+<div class="band"><p class="band-l">People</p><div class="box"><h3>Web app and Slack (Claude Tag)</h3><p>Goal wizard, plan tree, status, inbox, audit. Sign-offs and digests arrive as Slack DMs</p></div></div>
+<div class="band"><p class="band-l">Control</p><div class="box"><h3>Goals API</h3><p>Versioned plans in Postgres</p></div><div class="box hi"><h3>Coordinator</h3><p>One durable loop per goal, weekly and on events</p></div><div class="box"><h3>Approval router</h3><p>Org chart via SCIM, signed tokens</p></div></div>
+<div class="band"><p class="band-l">Execution</p><div class="box"><h3>Worker agents</h3><p>Managed Agents, one per experiment</p></div><div class="box"><h3>Metrics service</h3><p>Holdouts, forecasts, rumble strips</p></div><div class="box or"><h3>Policy engine</h3><p>Every tool call: budget, scopes, approvals</p></div></div>
+<div class="band"><p class="band-l">Systems</p><div class="box"><h3>MCP connectors and an append-only audit log</h3><p>Feature flags, warehouse, GitHub, email, Slack. Every action carries a plan-node ID</p></div></div>
+</div>
+<aside>For the technical design discussion. People interact through Slack first and the web app for depth. The control layer is a goals API holding versioned plans, a Coordinator per goal on Managed Agents that wakes weekly and on events and reads a compacted state document rather than a whole quarter's transcript, and an approval router built on the org chart. Execution is short-lived worker agents per experiment, a metrics service that owns the statistics, and the policy engine, which every tool call passes through. That's what makes guardrails real: budget metering, scoped credentials, and signed approval tokens tied to a plan-node version. Everything writes to an append-only audit log, which is also the source for status reports and "why did you do that" answers.</aside>
+</section>

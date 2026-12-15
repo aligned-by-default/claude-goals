@@ -1,0 +1,14 @@
+<section id="tradeoffs">
+<p class="eyebrow">Technical tradeoffs</p>
+<h2>Six decisions that shape the MVP</h2>
+<table class="t">
+<tr><th style="width:24%">Decision</th><th style="width:36%">Choice</th><th style="width:40%">Why not the alternative</th></tr>
+<tr><td><b>Guardrails</b></td><td>Policy engine outside the model</td><td>Prompt-only rules can’t be enforced or audited</td></tr>
+<tr><td><b>Memory</b></td><td>Compacted state document plus event log</td><td>A quarter-long transcript degrades</td></tr>
+<tr><td><b>Experiments</b></td><td>The customer’s flags and analytics via MCP</td><td>A built-in platform would take years</td></tr>
+<tr><td><b>Status</b></td><td>Computed from forecast and counter-metrics</td><td>A model-judged status can be argued green</td></tr>
+<tr><td><b>Models</b></td><td>Frontier tier to plan, Haiku or Sonnet to monitor</td><td>Frontier everywhere costs 5–10× more</td></tr>
+<tr><td><b>Goodhart check</b></td><td>A separate grader, not the proposer</td><td>A proposer can argue past its own check</td></tr>
+</table>
+<aside>Six tradeoffs. One, guardrails in a policy engine rather than the prompt. Two, memory as a compacted state document plus the event log, because a quarter of transcript doesn't fit and degrades if it does. Three, integrate with the customer's existing experimentation stack rather than build one. Four, status is computed, and the model only writes the narrative, so it can't talk itself into green. Five, model tiering: frontier models for planning and re-planning, smaller models for frequent monitoring. Six, the Goodhart check runs as an independent grader. Scale is modest at MVP: about 20 Coordinator wakes and 10 to 40 worker sessions per goal per quarter. Wall-clock time is set by experiment traffic and people, not compute.</aside>
+</section>
